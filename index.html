@@ -14,6 +14,7 @@
       --accent: #111111;
       --accent-ink: #ffffff;
       --tag: #efeae2;
+      --ok: #146c43;
       --radius: 14px;
     }
 
@@ -30,7 +31,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(247, 245, 242, 0.92);
+      background: rgba(247, 245, 242, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
@@ -159,7 +160,7 @@
     .hero p {
       margin: 0;
       color: var(--muted);
-      max-width: 600px;
+      max-width: 640px;
     }
 
     .meta-bar {
@@ -258,7 +259,7 @@
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.42);
       display: none;
       z-index: 40;
     }
@@ -268,8 +269,8 @@
     aside.drawer {
       position: fixed;
       top: 0;
-      right: -420px;
-      width: min(420px, 100vw);
+      right: -460px;
+      width: min(460px, 100vw);
       height: 100vh;
       background: var(--surface);
       z-index: 50;
@@ -289,13 +290,13 @@
       align-items: center;
     }
 
-    .drawer-items {
+    .drawer-body {
       padding: 14px 18px;
       flex: 1;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .cart-item {
@@ -323,17 +324,75 @@
       cursor: pointer;
     }
 
+    .pay-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pay-pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pay-pill.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .field {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.9rem;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .receipt {
+      border: 1px solid #b7e4c7;
+      background: #edf7f0;
+      color: var(--ok);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
     .drawer-foot {
       padding: 18px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .empty {
       text-align: center;
-      padding: 48px 16px;
+      padding: 40px 16px;
       color: var(--muted);
       background: var(--surface);
       border: 1px dashed var(--line);
@@ -346,7 +405,7 @@
     <div class="topbar">
       <div class="brand" id="brandReset">wear&amp;Gift</div>
       <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="Tişört, mont, saat, kolye veya hediyelik ara..." autocomplete="off" />
+        <input id="searchInput" type="search" placeholder="Tişört, mont, hediyelik eşya, saat veya kolye ara..." autocomplete="off" />
       </div>
       <div class="actions">
         <button class="btn" id="favFilterBtn" type="button">Favoriler (<span id="favCount">0</span>)</button>
@@ -359,8 +418,8 @@
   <main>
     <section class="hero">
       <div>
-        <h1>Giyim, saat, kolye ve hediyelik tek yerde.</h1>
-        <p>Arama motorunu kullan, kategoriler arasında gez veya yeni ürünler eklemek için kod içindeki <strong>PRODUCTS</strong> listesini güncelle.</p>
+        <h1>Giyim, mont, saat, kolye ve hediyelik eşya.</h1>
+        <p>Örnek ürünlerle hemen gezebilir, sepete ekleyip <strong>Kart</strong>, <strong>Kapıda Ödeme</strong> veya <strong>Havale/EFT</strong> (demo) ile sipariş özeti oluşturabilirsin.</p>
       </div>
       <button class="btn" id="resetFiltersBtn" type="button">Filtreleri Sıfırla</button>
     </section>
@@ -374,18 +433,52 @@
   </main>
 
   <div class="backdrop" id="backdrop"></div>
-  <aside class="drawer" id="cartDrawer" aria-label="Sepet">
+  <aside class="drawer" id="cartDrawer" aria-label="Sepet ve Ödeme">
     <div class="drawer-head">
-      <strong>Sepetim</strong>
+      <strong>Sepetim &amp; Ödeme</strong>
       <button class="btn" id="closeCartBtn" type="button">Kapat</button>
     </div>
-    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-body">
+      <div id="cartItems" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+      <div class="pay-box">
+        <div style="font-weight:700;font-size:0.92rem;">Teslimat &amp; Ödeme (Demo)</div>
+        <input class="field" id="custName" type="text" placeholder="Ad Soyad" />
+        <input class="field" id="custPhone" type="tel" placeholder="Telefon (örn. 05xx xxx xx xx)" />
+        <input class="field" id="custAddress" type="text" placeholder="Teslimat adresi" />
+
+        <div class="pay-methods" id="payMethods">
+          <button class="pay-pill active" type="button" data-method="card">Kart</button>
+          <button class="pay-pill" type="button" data-method="cod">Kapıda Ödeme</button>
+          <button class="pay-pill" type="button" data-method="eft">Havale / EFT</button>
+        </div>
+
+        <div id="cardFields" style="display:flex;flex-direction:column;gap:8px;">
+          <input class="field" id="cardNo" type="text" inputmode="numeric" maxlength="19" placeholder="Kart Numarası (test: 4543 0000 0000 0000)" />
+          <div class="row-2">
+            <input class="field" id="cardExp" type="text" maxlength="5" placeholder="AA/YY" />
+            <input class="field" id="cardCvc" type="text" maxlength="4" placeholder="CVV" />
+          </div>
+        </div>
+
+        <div id="eftInfo" style="display:none;font-size:0.84rem;color:#555555;">
+          IBAN: <strong>TR00 0000 0000 0000 0000 0000 00</strong> — Açıklamaya ad soyad yazılır.
+        </div>
+
+        <div id="codInfo" style="display:none;font-size:0.84rem;color:#555555;">
+          Kargo tesliminde nakit veya temassız kartla ödeme (+₺45 kapıda işlem farkı).
+        </div>
+      </div>
+
+      <div class="receipt" id="receiptBox" style="display:none;"></div>
+    </div>
+
     <div class="drawer-foot">
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;">
         <span>Toplam</span>
         <span id="cartTotal">₺0</span>
       </div>
-      <button class="btn primary" id="checkoutBtn" type="button">Sipariş Taslağı Oluştur</button>
+      <button class="btn primary" id="checkoutBtn" type="button">Ödemeyi Tamamla (Demo)</button>
     </div>
   </aside>
 
@@ -394,32 +487,35 @@
       "Tümü",
       "Tişört",
       "Mont",
-      "Gündelik Giyim",
+      "Hediyelik Eşya",
       "Saat",
-      "Kolye",
-      "Hediyelik Eşya"
+      "Kolye"
     ];
 
     const PRODUCTS = [
       { id: 1, title: "Oversize Pamuk Tişört", category: "Tişört", price: 690, emoji: "👕" },
-      { id: 2, title: "Su İtici Şişme Mont", category: "Mont", price: 2450, emoji: "🧥" },
-      { id: 3, title: "Rahat Kesim Eşofman Takımı", category: "Gündelik Giyim", price: 1690, emoji: "🧶" },
-      { id: 4, title: "Minimal Çelik Kordon Saat", category: "Saat", price: 1950, emoji: "⌚" },
-      { id: 5, title: "İnce Zincir Madalyon Kolye", category: "Kolye", price: 540, emoji: "📿" },
-      { id: 6, title: "Özel Kutu Hediye Seti", category: "Hediyelik Eşya", price: 890, emoji: "🎁" },
-      { id: 7, title: "Baskılı Sokak Tişörtü", category: "Tişört", price: 750, emoji: "👕" },
-      { id: 8, title: "Klasik Deri Saat", category: "Saat", price: 1580, emoji: "⌚" }
+      { id: 2, title: "Baskılı Sokak Tişörtü", category: "Tişört", price: 750, emoji: "👕" },
+      { id: 3, title: "Minimal Çizgi Tişört", category: "Tişört", price: 620, emoji: "👚" },
+      { id: 4, title: "Su İtici Şişme Mont", category: "Mont", price: 2450, emoji: "🧥" },
+      { id: 5, title: "Kapüşonlu Rüzgarlık Mont", category: "Mont", price: 1990, emoji: "🧥" },
+      { id: 6, title: "Klasik Kaşe Kaban Mont", category: "Mont", price: 2890, emoji: "🧥" },
+      { id: 7, title: "Özel Kutu Hediye Seti", category: "Hediyelik Eşya", price: 890, emoji: "🎁" },
+      { id: 8, title: "Seramik Kupa & Mum Kutusu", category: "Hediyelik Eşya", price: 540, emoji: "🕯️" },
+      { id: 9, title: "Kişiye Özel Defter & Kalem", category: "Hediyelik Eşya", price: 420, emoji: "📓" },
+      { id: 10, title: "Minimal Çelik Kordon Saat", category: "Saat", price: 1950, emoji: "⌚" },
+      { id: 11, title: "İnce Zincir Madalyon Kolye", category: "Kolye", price: 540, emoji: "📿" }
     ];
 
     const STORAGE_KEYS = {
-      cart: "wg_cart_v1",
-      favs: "wg_favs_v1"
+      cart: "wg_cart_v2",
+      favs: "wg_favs_v2"
     };
 
-    let state = {
+    const state = {
       category: "Tümü",
       query: "",
       onlyFavs: false,
+      payMethod: "card",
       cart: loadJson(STORAGE_KEYS.cart, {}),
       favs: loadJson(STORAGE_KEYS.favs, [])
     };
@@ -428,7 +524,7 @@
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch {
+      } catch (err) {
         return fallback;
       }
     }
@@ -437,7 +533,7 @@
       try {
         localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
         localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify(state.favs));
-      } catch {}
+      } catch (err) {}
     }
 
     function formatTL(val) {
@@ -474,10 +570,10 @@
 
       document.getElementById("resultLabel").textContent =
         state.onlyFavs ? "Favori ürünler" : (state.category === "Tümü" ? "Tüm ürünler" : state.category);
-      document.getElementById("countLabel").textContent = ${filtered.length} ürün;
+      document.getElementById("countLabel").textContent = `${filtered.length} ürün`;
 
       if (!filtered.length) {
-        grid.innerHTML = <div class="empty" style="grid-column:1/-1;">Aramana uygun ürün bulunamadı.</div>;
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1;">Aramana uygun ürün bulunamadı.</div>';
         return;
       }
 
@@ -489,7 +585,7 @@
         card.innerHTML = `
           <div class="thumb">
             <span>${p.emoji}</span>
-            <button class="fav-btn" type="button" title="Favori">${isFav ? "♥️" : "♡"}</button>
+            <button class="fav-btn" type="button" title="Favori">${isFav ? "♥" : "♡"}</button>
           </div>
           <div class="card-body">
             <span class="cat-tag">${p.category}</span>
@@ -519,6 +615,7 @@
 
     function addToCart(id) {
       state.cart[id] = (state.cart[id] || 0) + 1;
+      document.getElementById("receiptBox").style.display = "none";
       saveState();
       updateBadges();
       renderCart();
@@ -543,13 +640,21 @@
       document.getElementById("cartCount").textContent = totalQty;
     }
 
+    function getSubtotal() {
+      return Object.entries(state.cart).reduce((sum, [idStr, qty]) => {
+        const prod = PRODUCTS.find((p) => String(p.id) === String(idStr));
+        return prod ? sum + prod.price * qty : sum;
+      }, 0);
+    }
+
     function renderCart() {
       const wrap = document.getElementById("cartItems");
       const entries = Object.entries(state.cart);
-      let total = 0;
+      const subtotal = getSubtotal();
+      const extra = (entries.length && state.payMethod === "cod") ? 45 : 0;
 
       if (!entries.length) {
-        wrap.innerHTML = <div class="empty">Sepetin şu an boş.</div>;
+        wrap.innerHTML = '<div class="empty">Sepetin şu an boş.</div>';
         document.getElementById("cartTotal").textContent = formatTL(0);
         return;
       }
@@ -558,7 +663,6 @@
       entries.forEach(([idStr, qty]) => {
         const prod = PRODUCTS.find((p) => String(p.id) === String(idStr));
         if (!prod) return;
-        total += prod.price * qty;
 
         const row = document.createElement("div");
         row.className = "cart-item";
@@ -578,7 +682,18 @@
         wrap.appendChild(row);
       });
 
-      document.getElementById("cartTotal").textContent = formatTL(total);
+      document.getElementById("cartTotal").textContent = formatTL(subtotal + extra);
+    }
+
+    function setPayMethod(method) {
+      state.payMethod = method;
+      document.querySelectorAll("#payMethods .pay-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.method === method);
+      });
+      document.getElementById("cardFields").style.display = method === "card" ? "flex" : "none";
+      document.getElementById("eftInfo").style.display = method === "eft" ? "block" : "none";
+      document.getElementById("codInfo").style.display = method === "cod" ? "block" : "none";
+      renderCart();
     }
 
     function openCart() {
@@ -590,6 +705,10 @@
       document.getElementById("cartDrawer").classList.remove("open");
       document.getElementById("backdrop").classList.remove("open");
     }
+
+    document.querySelectorAll("#payMethods .pay-pill").forEach((btn) => {
+      btn.addEventListener("click", () => setPayMethod(btn.dataset.method));
+    });
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.query = e.target.value;
@@ -622,15 +741,39 @@
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       const entries = Object.entries(state.cart);
+      const receipt = document.getElementById("receiptBox");
       if (!entries.length) {
         alert("Önce sepete ürün ekle.");
         return;
       }
-      const lines = entries.map(([idStr, qty]) => {
-        const p = PRODUCTS.find((x) => String(x.id) === String(idStr));
-        return p ? - ${p.title} (${qty} adet) = ${formatTL(p.price * qty)} : "";
-      }).filter(Boolean);
-      alert("wear&Gift Sipariş Taslağı:\n\n" + lines.join("\n"));
+
+      const name = document.getElementById("custName").value.trim() || "Misafir Müşteri";
+      const phone = document.getElementById("custPhone").value.trim() || "-";
+      const address = document.getElementById("custAddress").value.trim() || "-";
+      const subtotal = getSubtotal();
+      const extra = state.payMethod === "cod" ? 45 : 0;
+      const total = subtotal + extra;
+
+      const methodLabels = {
+        card: "Kart (Demo)",
+        cod: "Kapıda Ödeme (+₺45)",
+        eft: "Havale / EFT"
+      };
+
+      const orderNo = "WG-" + Math.floor(100000 + Math.random() * 900000);
+      receipt.style.display = "block";
+      receipt.innerHTML = `
+        <strong>Sipariş Oluşturuldu (${orderNo})</strong><br />
+        Alıcı: ${name} (${phone})<br />
+        Adres: ${address}<br />
+        Ödeme: ${methodLabels[state.payMethod]}<br />
+        Toplam: <strong>${formatTL(total)}</strong>
+      `;
+
+      state.cart = {};
+      saveState();
+      updateBadges();
+      renderCart();
     });
 
     renderCategories();
