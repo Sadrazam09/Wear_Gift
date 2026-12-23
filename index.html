@@ -559,66 +559,65 @@
     const SHIPPING_FEE = 79;
     const COD_FEE = 45;
 
-    const CATEGORIES = [
+  const CATEGORIES = [
       "Tümü",
       "Tişört",
-      "Sweatshirt & Hoodie",
-      "Mont",
-      "Ceket & Kaban",
-      "Eşofman & Alt Giyim",
-      "Ayakkabı",
-      "Telefon Kılıfı",
-      "Saat",
-      "Kolye",
-      "Bileklik & Yüzük",
-      "Çanta & Cüzdan",
-      "Gözlük & Şapka",
-      "Hediyelik Eşya"
+      "Sweet",
+      "Eşofman",
+      "Kazak",
+      "Polar"
     ];
 
     const PRODUCTS = [
+      // TİŞÖRT (8 desen)
       { id: 1, title: "Oversize Pamuk Tişört", category: "Tişört", price: 690, image: "", emoji: "👕", sizes: ["S", "M", "L", "XL"] },
-      { id: 2, title: "Baskılı Sokak Tişörtü", category: "Tişört", price: 750, image: "", emoji: "👕", sizes: ["S", "M", "L", "XL"] },
-      { id: 3, title: "Minimal Çizgi Tişört", category: "Tişört", price: 620, image: "", emoji: "👚", sizes: ["S", "M", "L"] },
+      { id: 2, title: "Retro Arka Baskılı Tişört", category: "Tişört", price: 760, image: "", emoji: "👕", sizes: ["S", "M", "L", "XL"] },
+      { id: 3, title: "Çizgili Denizci Yaka Tişört", category: "Tişört", price: 650, image: "", emoji: "👚", sizes: ["S", "M", "L"] },
+      { id: 4, title: "Asit Yıkama Grafiti Tişört", category: "Tişört", price: 790, image: "", emoji: "👕", sizes: ["M", "L", "XL"] },
+      { id: 5, title: "Minimal Göğüs Logolu Tişört", category: "Tişört", price: 620, image: "", emoji: "👚", sizes: ["S", "M", "L", "XL"] },
+      { id: 6, title: "Japon Tipografi Baskılı Tişört", category: "Tişört", price: 780, image: "", emoji: "👕", sizes: ["S", "M", "L", "XL"] },
+      { id: 7, title: "Çift Renk Bloklu Sokak Tişörtü", category: "Tişört", price: 710, image: "", emoji: "👕", sizes: ["S", "M", "L"] },
+      { id: 8, title: "Vintage Yıkamalı Düz Tişört", category: "Tişört", price: 670, image: "", emoji: "👕", sizes: ["M", "L", "XL"] },
 
-      { id: 4, title: "Şardonlu Kapüşonlu Hoodie", category: "Sweatshirt & Hoodie", price: 1390, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
-      { id: 5, title: "Yarım Fermuarlı Sweatshirt", category: "Sweatshirt & Hoodie", price: 1240, image: "", emoji: "🧶", sizes: ["S", "M", "L", "XL"] },
+      // SWEET (8 desen)
+      { id: 9, title: "Şardonlu Kapüşonlu Sweet", category: "Sweet", price: 1390, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
+      { id: 10, title: "Yarım Fermuarlı Yaka Sweet", category: "Sweet", price: 1290, image: "", emoji: "🧶", sizes: ["S", "M", "L", "XL"] },
+      { id: 11, title: "Nakışlı Kolej Desen Sweet", category: "Sweet", price: 1450, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
+      { id: 12, title: "Asit Yıkama Boxy Hoodie Sweet", category: "Sweet", price: 1490, image: "", emoji: "🧥", sizes: ["M", "L", "XL"] },
+      { id: 13, title: "Renk Geçişli Ombre Sweet", category: "Sweet", price: 1340, image: "", emoji: "🧥", sizes: ["S", "M", "L"] },
+      { id: 14, title: "Çift Kat Kapüşonlu Sokak Sweet", category: "Sweet", price: 1520, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
+      { id: 15, title: "Sırt Baskılı Oversize Sweet", category: "Sweet", price: 1410, image: "", emoji: "🧥", sizes: ["M", "L", "XL"] },
+      { id: 16, title: "Krem Tonlu Minimal Sweet", category: "Sweet", price: 1180, image: "", emoji: "🧶", sizes: ["S", "M", "L", "XL"] },
 
-      { id: 6, title: "Su İtici Şişme Mont", category: "Mont", price: 2450, image: "", emoji: "🧥", sizes: ["M", "L", "XL"] },
-      { id: 7, title: "Kapüşonlu Rüzgarlık Mont", category: "Mont", price: 1990, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
+      // EŞOFMAN (8 desen)
+      { id: 17, title: "Rahat Kesim Eşofman Altı", category: "Eşofman", price: 980, image: "", emoji: "👖", sizes: ["S", "M", "L", "XL"] },
+      { id: 18, title: "Yan Şeritli Spor Eşofman", category: "Eşofman", price: 940, image: "", emoji: "👖", sizes: ["S", "M", "L", "XL"] },
+      { id: 19, title: "Kargo Cepli Paraşüt Eşofman", category: "Eşofman", price: 1290, image: "", emoji: "👖", sizes: ["S", "M", "L", "XL"] },
+      { id: 20, title: "Paçası Lastikli Şardonlu Eşofman", category: "Eşofman", price: 1020, image: "", emoji: "👖", sizes: ["M", "L", "XL"] },
+      { id: 21, title: "İkili Oversize Eşofman Takımı", category: "Eşofman", price: 1790, image: "", emoji: "🩳", sizes: ["S", "M", "L", "XL"] },
+      { id: 22, title: "Yıkamalı Füme Eşofman Altı", category: "Eşofman", price: 990, image: "", emoji: "👖", sizes: ["S", "M", "L"] },
+      { id: 23, title: "Çift Dikişli Geniş Paça Eşofman", category: "Eşofman", price: 1140, image: "", emoji: "👖", sizes: ["S", "M", "L", "XL"] },
+      { id: 24, title: "Fermuarlı Cep Eşofman Takımı", category: "Eşofman", price: 1850, image: "", emoji: "🩳", sizes: ["M", "L", "XL"] },
 
-      { id: 8, title: "Klasik Kaşe Kaban", category: "Ceket & Kaban", price: 2890, image: "", emoji: "🧥", sizes: ["M", "L", "XL"] },
-      { id: 9, title: "Süet Görünümlü Ceket", category: "Ceket & Kaban", price: 2190, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
+      // KAZAK (8 desen)
+      { id: 25, title: "Selanik Örgü Triko Kazak", category: "Kazak", price: 1290, image: "", emoji: "🧶", sizes: ["S", "M", "L", "XL"] },
+      { id: 26, title: "Balıkçı Yaka Yumuşak Kazak", category: "Kazak", price: 1350, image: "", emoji: "🧶", sizes: ["M", "L", "XL"] },
+      { id: 27, title: "Geometrik Desenli Kışlık Kazak", category: "Kazak", price: 1420, image: "", emoji: "🧶", sizes: ["S", "M", "L", "XL"] },
+      { id: 28, title: "İskoç Ekose Örgü Kazak", category: "Kazak", price: 1480, image: "", emoji: "🧶", sizes: ["S", "M", "L"] },
+      { id: 29, title: "Saç Örgülü Krem Kazak", category: "Kazak", price: 1320, image: "", emoji: "🧶", sizes: ["S", "M", "L", "XL"] },
+      { id: 30, title: "Renk Bloklu Retro Kazak", category: "Kazak", price: 1390, image: "", emoji: "🧶", sizes: ["M", "L", "XL"] },
+      { id: 31, title: "Yarım Fermuarlı Örgü Kazak", category: "Kazak", price: 1440, image: "", emoji: "🧶", sizes: ["S", "M", "L", "XL"] },
+      { id: 32, title: "Düğmeli Polo Yaka Kazak", category: "Kazak", price: 1260, image: "", emoji: "🧶", sizes: ["S", "M", "L", "XL"] },
 
-      { id: 10, title: "Rahat Kesim Eşofman Altı", category: "Eşofman & Alt Giyim", price: 980, image: "", emoji: "👖", sizes: ["S", "M", "L", "XL"] },
-      { id: 11, title: "Kargo Cepli Pantolon", category: "Eşofman & Alt Giyim", price: 1450, image: "", emoji: "👖", sizes: ["30", "32", "34", "36"] },
-
-      { id: 12, title: "Minimal Çelik Kordon Saat", category: "Saat", price: 1950, image: "", emoji: "⌚", sizes: ["Standart"] },
-      { id: 13, title: "Klasik Deri Kordon Saat", category: "Saat", price: 1580, image: "", emoji: "⌚", sizes: ["Standart"] },
-
-      { id: 14, title: "İnce Zincir Madalyon Kolye", category: "Kolye", price: 540, image: "", emoji: "📿", sizes: ["45cm", "50cm"] },
-      { id: 15, title: "Katmanlı Çelik Kolye", category: "Kolye", price: 620, image: "", emoji: "📿", sizes: ["Standart"] },
-
-      { id: 16, title: "Örgü Deri & Çelik Bileklik", category: "Bileklik & Yüzük", price: 390, image: "", emoji: "⌚", sizes: ["Standart"] },
-      { id: 17, title: "Ayarlanabilir Signet Yüzük", category: "Bileklik & Yüzük", price: 340, image: "", emoji: "💍", sizes: ["Standart"] },
-
-      { id: 18, title: "Günlük Crossbody Çanta", category: "Çanta & Cüzdan", price: 890, image: "", emoji: "👜", sizes: ["Standart"] },
-      { id: 19, title: "İnce Kartlık & Cüzdan", category: "Çanta & Cüzdan", price: 460, image: "", emoji: "👛", sizes: ["Standart"] },
-
-      { id: 20, title: "UV Korumalı Asetat Gözlük", category: "Gözlük & Şapka", price: 790, image: "", emoji: "🕶️", sizes: ["Standart"] },
-      { id: 21, title: "Nakışlı Dad Cap Şapka", category: "Gözlük & Şapka", price: 490, image: "", emoji: "🧢", sizes: ["Standart"] },
-
-      { id: 22, title: "Özel Kutu Hediye Seti", category: "Hediyelik Eşya", price: 890, image: "", emoji: "🎁", sizes: ["Standart"] },
-      { id: 23, title: "Seramik Kupa & Mum Kutusu", category: "Hediyelik Eşya", price: 540, image: "", emoji: "🕯️", sizes: ["Standart"] },
-      { id: 24, title: "Kişiye Özel Defter & Kalem", category: "Hediyelik Eşya", price: 420, image: "", emoji: "📓", sizes: ["Standart"] },
-
-      { id: 25, title: "Günlük Beyaz Sneaker", category: "Ayakkabı", price: 1890, image: "", emoji: "👟", sizes: ["38", "39", "40", "41", "42", "43"] },
-      { id: 26, title: "Süet Koşu & Sokak Ayakkabısı", category: "Ayakkabı", price: 2150, image: "", emoji: "👟", sizes: ["39", "40", "41", "42", "43"] },
-      { id: 27, title: "Kışlık Bot & Postal", category: "Ayakkabı", price: 2490, image: "", emoji: "🥾", sizes: ["39", "40", "41", "42", "43", "44"] },
-
-      { id: 28, title: "MagSafe Uyumlu Şeffaf Kılıf", category: "Telefon Kılıfı", price: 390, image: "", emoji: "📱", sizes: ["iPhone 13", "iPhone 14", "iPhone 15", "iPhone 16"] },
-      { id: 29, title: "Mat Silikon Darbe Korumalı Kılıf", category: "Telefon Kılıfı", price: 340, image: "", emoji: "📱", sizes: ["iPhone 13", "iPhone 14", "iPhone 15", "S24"] },
-      { id: 30, title: "Deri Görünümlü Kartlıklı Kılıf", category: "Telefon Kılıfı", price: 460, image: "", emoji: "📱", sizes: ["iPhone 14", "iPhone 15", "iPhone 16", "S24 Ultra"] }
+      // POLAR (8 desen)
+      { id: 33, title: "Yarım Fermuarlı Polar", category: "Polar", price: 1150, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
+      { id: 34, title: "Kuzulu Tam Fermuar Polar", category: "Polar", price: 1420, image: "", emoji: "🧥", sizes: ["M", "L", "XL"] },
+      { id: 35, title: "Renk Bloklu Dağcı Polar", category: "Polar", price: 1310, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
+      { id: 36, title: "Ekose Desenli Peluş Polar", category: "Polar", price: 1380, image: "", emoji: "🧥", sizes: ["S", "M", "L"] },
+      { id: 37, title: "Göğüs Cepli Outdoor Polar", category: "Polar", price: 1240, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
+      { id: 38, title: "Krem Sherpa Kapüşonlu Polar", category: "Polar", price: 1490, image: "", emoji: "🧥", sizes: ["M", "L", "XL"] },
+      { id: 39, title: "Kamufle Desenli Kışlık Polar", category: "Polar", price: 1350, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
+      { id: 40, title: "Dik Yaka Yumuşak Polar", category: "Polar", price: 1120, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] }
     ];
 
     const STORAGE_KEYS = { cart: "wg_cart_v3", favs: "wg_favs_v3" };
