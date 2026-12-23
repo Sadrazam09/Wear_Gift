@@ -6,24 +6,32 @@
   <title>wear&amp;Gift — Giyim, Saat, Kolye &amp; Hediyelik</title>
   <style>
     :root {
-      --bg: #f7f5f2;
-      --surface: #ffffff;
-      --ink: #161616;
-      --muted: #666666;
-      --line: #e5e1da;
-      --accent: #111111;
-      --accent-ink: #ffffff;
-      --tag: #efeae2;
-      --ok: #146c43;
-      --radius: 14px;
+      --bg: #efeae2;
+      --surface: #fbf9f5;
+      --ink: #141414;
+      --muted: #5e5850;
+      --line: #d8d0c3;
+      --accent: #b85d3b;
+      --accent-ink: #fffaf7;
+      --tag: #e6dfd3;
+      --ok: #1f6f54;
+      --radius: 12px;
     }
-
-    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(184, 93, 59, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 92% 18%, rgba(20, 20, 20, 0.06) 0%, transparent 42%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(20, 20, 20, 0.018) 0px,
+          rgba(20, 20, 20, 0.018) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        var(--bg);
       color: var(--ink);
     }
 
@@ -31,7 +39,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(247, 245, 242, 0.94);
+      background: rgba(239, 234, 226, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
