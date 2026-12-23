@@ -69,9 +69,7 @@
       outline: none;
     }
 
-    .search-wrap input:focus {
-      border-color: var(--ink);
-    }
+    .search-wrap input:focus { border-color: var(--ink); }
 
     .actions {
       display: flex;
@@ -89,6 +87,11 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .btn.primary {
@@ -101,6 +104,12 @@
       background: var(--ink);
       color: var(--accent-ink);
       border-color: var(--ink);
+    }
+
+    .btn.wa {
+      background: #1f8b4c;
+      color: #ffffff;
+      border-color: #1f8b4c;
     }
 
     .categories {
@@ -135,14 +144,14 @@
     main {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 24px 18px 64px;
+      padding: 24px 18px 40px;
     }
 
     .hero {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 28px;
+      padding: 26px;
       margin-bottom: 24px;
       display: flex;
       flex-wrap: wrap;
@@ -153,14 +162,14 @@
 
     .hero h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
       letter-spacing: -0.03em;
     }
 
     .hero p {
       margin: 0;
       color: var(--muted);
-      max-width: 640px;
+      max-width: 650px;
     }
 
     .meta-bar {
@@ -174,7 +183,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 16px;
     }
 
@@ -188,13 +197,21 @@
     }
 
     .thumb {
-      height: 170px;
+      height: 185px;
       background: var(--tag);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 3rem;
       position: relative;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .fav-btn {
@@ -231,6 +248,29 @@
       font-weight: 700;
     }
 
+    .sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .size-pill {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .size-pill.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
     .price-row {
       margin-top: auto;
       padding-top: 8px;
@@ -254,6 +294,21 @@
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto 36px;
+      padding: 18px 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
     }
 
     .backdrop {
@@ -372,6 +427,13 @@
       gap: 8px;
     }
 
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
     .receipt {
       border: 1px solid #b7e4c7;
       background: #edf7f0;
@@ -383,11 +445,11 @@
     }
 
     .drawer-foot {
-      padding: 18px;
+      padding: 16px 18px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .empty {
@@ -419,7 +481,7 @@
     <section class="hero">
       <div>
         <h1>Giyim, mont, saat, kolye ve hediyelik eşya.</h1>
-        <p>Örnek ürünlerle hemen gezebilir, sepete ekleyip <strong>Kart</strong>, <strong>Kapıda Ödeme</strong> veya <strong>Havale/EFT</strong> (demo) ile sipariş özeti oluşturabilirsin.</p>
+        <p>₺1.500 üzeri siparişlerde ücretsiz kargo. Beden seçip sepete ekle; demo ödeme veya WhatsApp üzerinden sipariş özeti oluştur.</p>
       </div>
       <button class="btn" id="resetFiltersBtn" type="button">Filtreleri Sıfırla</button>
     </section>
@@ -432,6 +494,11 @@
     <div class="grid" id="productGrid"></div>
   </main>
 
+  <footer>
+    <div><strong>wear&amp;Gift</strong> — Kargo: ₺1.500 altı ₺79, üzeri ücretsiz. Değişim/iade: 14 gün.</div>
+    <div>Sipariş &amp; destek: WhatsApp veya sepet paneli.</div>
+  </footer>
+
   <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="cartDrawer" aria-label="Sepet ve Ödeme">
     <div class="drawer-head">
@@ -442,7 +509,7 @@
       <div id="cartItems" style="display:flex;flex-direction:column;gap:10px;"></div>
 
       <div class="pay-box">
-        <div style="font-weight:700;font-size:0.92rem;">Teslimat &amp; Ödeme (Demo)</div>
+        <div style="font-weight:700;font-size:0.92rem;">Teslimat &amp; Ödeme</div>
         <input class="field" id="custName" type="text" placeholder="Ad Soyad" />
         <input class="field" id="custPhone" type="tel" placeholder="Telefon (örn. 05xx xxx xx xx)" />
         <input class="field" id="custAddress" type="text" placeholder="Teslimat adresi" />
@@ -454,7 +521,7 @@
         </div>
 
         <div id="cardFields" style="display:flex;flex-direction:column;gap:8px;">
-          <input class="field" id="cardNo" type="text" inputmode="numeric" maxlength="19" placeholder="Kart Numarası (test: 4543 0000 0000 0000)" />
+          <input class="field" id="cardNo" type="text" inputmode="numeric" maxlength="19" placeholder="Kart Numarası (demo)" />
           <div class="row-2">
             <input class="field" id="cardExp" type="text" maxlength="5" placeholder="AA/YY" />
             <input class="field" id="cardCvc" type="text" maxlength="4" placeholder="CVV" />
@@ -474,48 +541,48 @@
     </div>
 
     <div class="drawer-foot">
+      <div class="summary-line"><span>Ara Toplam</span><span id="subTotal">₺0</span></div>
+      <div class="summary-line"><span>Kargo &amp; İşlem</span><span id="extraFee">₺0</span></div>
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;">
         <span>Toplam</span>
         <span id="cartTotal">₺0</span>
       </div>
       <button class="btn primary" id="checkoutBtn" type="button">Ödemeyi Tamamla (Demo)</button>
+      <a class="btn wa" id="whatsappOrderBtn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp ile Sipariş Ver</a>
     </div>
   </aside>
 
   <script>
-    const CATEGORIES = [
-      "Tümü",
-      "Tişört",
-      "Mont",
-      "Hediyelik Eşya",
-      "Saat",
-      "Kolye"
-    ];
+    // Gerçek WhatsApp siparişi için ülke koduyla yaz (ör: "905321234567")
+    const WHATSAPP_PHONE = "905000000000";
+    const FREE_SHIPPING_LIMIT = 1500;
+    const SHIPPING_FEE = 79;
+    const COD_FEE = 45;
+
+    const CATEGORIES = ["Tümü", "Tişört", "Mont", "Hediyelik Eşya", "Saat", "Kolye"];
 
     const PRODUCTS = [
-      { id: 1, title: "Oversize Pamuk Tişört", category: "Tişört", price: 690, emoji: "👕" },
-      { id: 2, title: "Baskılı Sokak Tişörtü", category: "Tişört", price: 750, emoji: "👕" },
-      { id: 3, title: "Minimal Çizgi Tişört", category: "Tişört", price: 620, emoji: "👚" },
-      { id: 4, title: "Su İtici Şişme Mont", category: "Mont", price: 2450, emoji: "🧥" },
-      { id: 5, title: "Kapüşonlu Rüzgarlık Mont", category: "Mont", price: 1990, emoji: "🧥" },
-      { id: 6, title: "Klasik Kaşe Kaban Mont", category: "Mont", price: 2890, emoji: "🧥" },
-      { id: 7, title: "Özel Kutu Hediye Seti", category: "Hediyelik Eşya", price: 890, emoji: "🎁" },
-      { id: 8, title: "Seramik Kupa & Mum Kutusu", category: "Hediyelik Eşya", price: 540, emoji: "🕯️" },
-      { id: 9, title: "Kişiye Özel Defter & Kalem", category: "Hediyelik Eşya", price: 420, emoji: "📓" },
-      { id: 10, title: "Minimal Çelik Kordon Saat", category: "Saat", price: 1950, emoji: "⌚" },
-      { id: 11, title: "İnce Zincir Madalyon Kolye", category: "Kolye", price: 540, emoji: "📿" }
+      { id: 1, title: "Oversize Pamuk Tişört", category: "Tişört", price: 690, image: "", emoji: "👕", sizes: ["S", "M", "L", "XL"] },
+      { id: 2, title: "Baskılı Sokak Tişörtü", category: "Tişört", price: 750, image: "", emoji: "👕", sizes: ["S", "M", "L", "XL"] },
+      { id: 3, title: "Minimal Çizgi Tişört", category: "Tişört", price: 620, image: "", emoji: "👚", sizes: ["S", "M", "L"] },
+      { id: 4, title: "Su İtici Şişme Mont", category: "Mont", price: 2450, image: "", emoji: "🧥", sizes: ["M", "L", "XL"] },
+      { id: 5, title: "Kapüşonlu Rüzgarlık Mont", category: "Mont", price: 1990, image: "", emoji: "🧥", sizes: ["S", "M", "L", "XL"] },
+      { id: 6, title: "Klasik Kaşe Kaban Mont", category: "Mont", price: 2890, image: "", emoji: "🧥", sizes: ["M", "L", "XL"] },
+      { id: 7, title: "Özel Kutu Hediye Seti", category: "Hediyelik Eşya", price: 890, image: "", emoji: "🎁", sizes: ["Standart"] },
+      { id: 8, title: "Seramik Kupa & Mum Kutusu", category: "Hediyelik Eşya", price: 540, image: "", emoji: "🕯️", sizes: ["Standart"] },
+      { id: 9, title: "Kişiye Özel Defter & Kalem", category: "Hediyelik Eşya", price: 420, image: "", emoji: "📓", sizes: ["Standart"] },
+      { id: 10, title: "Minimal Çelik Kordon Saat", category: "Saat", price: 1950, image: "", emoji: "⌚", sizes: ["Standart"] },
+      { id: 11, title: "İnce Zincir Madalyon Kolye", category: "Kolye", price: 540, image: "", emoji: "📿", sizes: ["45cm", "50cm"] }
     ];
 
-    const STORAGE_KEYS = {
-      cart: "wg_cart_v2",
-      favs: "wg_favs_v2"
-    };
+    const STORAGE_KEYS = { cart: "wg_cart_v3", favs: "wg_favs_v3" };
 
     const state = {
       category: "Tümü",
       query: "",
       onlyFavs: false,
       payMethod: "card",
+      selectedSizes: {},
       cart: loadJson(STORAGE_KEYS.cart, {}),
       favs: loadJson(STORAGE_KEYS.favs, [])
     };
@@ -524,7 +591,7 @@
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch (err) {
+      } catch {
         return fallback;
       }
     }
@@ -533,11 +600,22 @@
       try {
         localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
         localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify(state.favs));
-      } catch (err) {}
+      } catch {}
     }
 
     function formatTL(val) {
       return "₺" + Number(val || 0).toLocaleString("tr-TR");
+    }
+
+    function getSizeFor(prod) {
+      if (state.selectedSizes[prod.id]) return state.selectedSizes[prod.id];
+      return prod.sizes.includes("M") ? "M" : prod.sizes[0];
+    }
+
+    function parseCartKey(key) {
+      const idx = key.indexOf("::");
+      if (idx === -1) return { id: key, size: "Standart" };
+      return { id: key.slice(0, idx), size: key.slice(idx + 2) };
     }
 
     function renderCategories() {
@@ -580,24 +658,39 @@
       grid.innerHTML = "";
       filtered.forEach((p) => {
         const isFav = state.favs.includes(p.id);
+        const activeSize = getSizeFor(p);
+        const thumbContent = p.image
+          ? `<img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.remove();this.parentElement.insertAdjacentText('afterbegin','${p.emoji}');" />`
+          : `<span>${p.emoji}</span>`;
+
         const card = document.createElement("article");
         card.className = "card";
         card.innerHTML = `
           <div class="thumb">
-            <span>${p.emoji}</span>
+            ${thumbContent}
             <button class="fav-btn" type="button" title="Favori">${isFav ? "♥" : "♡"}</button>
           </div>
           <div class="card-body">
             <span class="cat-tag">${p.category}</span>
             <h2 class="title">${p.title}</h2>
+            <div class="sizes">
+              ${p.sizes.map((s) => `<button type="button" class="size-pill${s === activeSize ? " active" : ""}" data-size="${s}">${s}</button>`).join("")}
+            </div>
             <div class="price-row">
               <span class="price">${formatTL(p.price)}</span>
               <button class="add-btn" type="button">Sepete Ekle</button>
             </div>
           </div>
         `;
+
+        card.querySelectorAll(".size-pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            state.selectedSizes[p.id] = pill.dataset.size;
+            renderProducts();
+          });
+        });
         card.querySelector(".fav-btn").addEventListener("click", () => toggleFav(p.id));
-        card.querySelector(".add-btn").addEventListener("click", () => addToCart(p.id));
+        card.querySelector(".add-btn").addEventListener("click", () => addToCart(p.id, getSizeFor(p)));
         grid.appendChild(card);
       });
     }
@@ -613,8 +706,9 @@
       renderProducts();
     }
 
-    function addToCart(id) {
-      state.cart[id] = (state.cart[id] || 0) + 1;
+    function addToCart(id, size) {
+      const key = `${id}::${size}`;
+      state.cart[key] = (state.cart[key] || 0) + 1;
       document.getElementById("receiptBox").style.display = "none";
       saveState();
       updateBadges();
@@ -622,12 +716,12 @@
       openCart();
     }
 
-    function changeQty(id, delta) {
-      const next = (state.cart[id] || 0) + delta;
+    function changeQty(key, delta) {
+      const next = (state.cart[key] || 0) + delta;
       if (next <= 0) {
-        delete state.cart[id];
+        delete state.cart[key];
       } else {
-        state.cart[id] = next;
+        state.cart[key] = next;
       }
       saveState();
       updateBadges();
@@ -640,35 +734,63 @@
       document.getElementById("cartCount").textContent = totalQty;
     }
 
-    function getSubtotal() {
-      return Object.entries(state.cart).reduce((sum, [idStr, qty]) => {
-        const prod = PRODUCTS.find((p) => String(p.id) === String(idStr));
+    function getTotals() {
+      const entries = Object.entries(state.cart);
+      const subtotal = entries.reduce((sum, [key, qty]) => {
+        const { id } = parseCartKey(key);
+        const prod = PRODUCTS.find((p) => String(p.id) === String(id));
         return prod ? sum + prod.price * qty : sum;
       }, 0);
+      if (!entries.length) return { subtotal: 0, extra: 0, total: 0 };
+      const shipping = subtotal >= FREE_SHIPPING_LIMIT ? 0 : SHIPPING_FEE;
+      const cod = state.payMethod === "cod" ? COD_FEE : 0;
+      const extra = shipping + cod;
+      return { subtotal, extra, total: subtotal + extra };
+    }
+
+    function buildWhatsAppUrl() {
+      const entries = Object.entries(state.cart);
+      const lines = ["Merhaba wear&Gift, sipariş vermek istiyorum:"];
+      entries.forEach(([key, qty]) => {
+        const { id, size } = parseCartKey(key);
+        const p = PRODUCTS.find((x) => String(x.id) === String(id));
+        if (p) lines.push(`- ${p.title} (${size}) x${qty} = ${formatTL(p.price * qty)}`);
+      });
+      const { total } = getTotals();
+      const name = document.getElementById("custName").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      if (name) lines.push(`Ad Soyad: ${name}`);
+      if (address) lines.push(`Adres: ${address}`);
+      lines.push(`Ödeme: ${state.payMethod.toUpperCase()} | Toplam: ${formatTL(total)}`);
+      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
     }
 
     function renderCart() {
       const wrap = document.getElementById("cartItems");
       const entries = Object.entries(state.cart);
-      const subtotal = getSubtotal();
-      const extra = (entries.length && state.payMethod === "cod") ? 45 : 0;
+      const { subtotal, extra, total } = getTotals();
+
+      document.getElementById("subTotal").textContent = formatTL(subtotal);
+      document.getElementById("extraFee").textContent = entries.length ? (extra === 0 ? "Ücretsiz" : formatTL(extra)) : "₺0";
+      document.getElementById("cartTotal").textContent = formatTL(total);
+      document.getElementById("whatsappOrderBtn").href = entries.length ? buildWhatsAppUrl() : "#";
 
       if (!entries.length) {
         wrap.innerHTML = '<div class="empty">Sepetin şu an boş.</div>';
-        document.getElementById("cartTotal").textContent = formatTL(0);
         return;
       }
 
       wrap.innerHTML = "";
-      entries.forEach(([idStr, qty]) => {
-        const prod = PRODUCTS.find((p) => String(p.id) === String(idStr));
+      entries.forEach(([key, qty]) => {
+        const { id, size } = parseCartKey(key);
+        const prod = PRODUCTS.find((p) => String(p.id) === String(id));
         if (!prod) return;
 
         const row = document.createElement("div");
         row.className = "cart-item";
         row.innerHTML = `
           <div>
-            <div style="font-weight:700;">${prod.title}</div>
+            <div style="font-weight:700;">${prod.title} <span style="font-weight:500;color:#666666;">(${size})</span></div>
             <div style="font-size:0.85rem;color:#666666;">${formatTL(prod.price)} x ${qty}</div>
           </div>
           <div class="qty">
@@ -677,12 +799,10 @@
             <button type="button" class="inc">+</button>
           </div>
         `;
-        row.querySelector(".dec").addEventListener("click", () => changeQty(prod.id, -1));
-        row.querySelector(".inc").addEventListener("click", () => changeQty(prod.id, 1));
+        row.querySelector(".dec").addEventListener("click", () => changeQty(key, -1));
+        row.querySelector(".inc").addEventListener("click", () => changeQty(key, 1));
         wrap.appendChild(row);
       });
-
-      document.getElementById("cartTotal").textContent = formatTL(subtotal + extra);
     }
 
     function setPayMethod(method) {
@@ -708,6 +828,12 @@
 
     document.querySelectorAll("#payMethods .pay-pill").forEach((btn) => {
       btn.addEventListener("click", () => setPayMethod(btn.dataset.method));
+    });
+
+    ["custName", "custAddress"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        document.getElementById("whatsappOrderBtn").href = buildWhatsAppUrl();
+      });
     });
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
@@ -750,13 +876,11 @@
       const name = document.getElementById("custName").value.trim() || "Misafir Müşteri";
       const phone = document.getElementById("custPhone").value.trim() || "-";
       const address = document.getElementById("custAddress").value.trim() || "-";
-      const subtotal = getSubtotal();
-      const extra = state.payMethod === "cod" ? 45 : 0;
-      const total = subtotal + extra;
+      const { total } = getTotals();
 
       const methodLabels = {
         card: "Kart (Demo)",
-        cod: "Kapıda Ödeme (+₺45)",
+        cod: `Kapıda Ödeme (+${formatTL(COD_FEE)})`,
         eft: "Havale / EFT"
       };
 
